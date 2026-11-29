@@ -5,7 +5,7 @@ use Livewire\Attributes\Layout;
 use Livewire\Component;
 use Illuminate\Http\Request;
 #[Layout('layouts.app')]
-class login extends Component
+class Login extends Component
 {
     public $email;
     public $password;

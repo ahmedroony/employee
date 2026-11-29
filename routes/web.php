@@ -8,10 +8,10 @@ use App\Livewire\Pages\CreateUser;
 use App\Livewire\Pages\EditShift;
 use App\Livewire\Pages\EditUser;
 use App\Livewire\Pages\EmployeeDashboardPage;
-use App\Livewire\Pages\login;
-use App\livewire\Pages\Logout;
+use App\Livewire\Pages\Login;
+use App\Livewire\Pages\Logout;
 use App\Livewire\Pages\RegisterUserPage;
-use App\Livewire\Pages\showUsersShift;
+use App\Livewire\Pages\ShowUsersShift;
 use Illuminate\Support\Facades\Route;
 use App\Http\Domains\EmployeeDashboardService\EmployeeDashboard as EmployeeDashboardService;
 // Shifts Routes
@@ -20,7 +20,7 @@ Route::middleware(['auth','adminAuth:admin'])->group(function () {
     Route::get('/admin/shifts', AllShifts::class)->name('admin.shifts');
     Route::get('/admin/create', CreateShift::class)->name('admin.shifts.create');
     Route::get('/shifts/{id}/edit', EditShift::class)->name('admin.shifts.edit');
-    Route::get('/shifts/{id}/showusers', showUsersShift::class)->name('admin.shifts.showusersshift');
+    Route::get('/shifts/{id}/showusers', ShowUsersShift::class)->name('admin.shifts.showusersshift');
     Route::get('/admin/attendee', Attendee::class)->name('admin.shifts.attendee');
 
     // Users Routes
@@ -31,7 +31,7 @@ Route::middleware(['auth','adminAuth:admin'])->group(function () {
 // register,logout,login
 Route::get('/register', RegisterUserPage::class)->name('register');
 Route::get('/logout', Logout::class)->name('logout');
-Route::get('/login', login::class)->name('login');
+Route::get('/login', Login::class)->name('login');
 
 // employee dashboard routes
 Route::middleware('auth')->group(function () {

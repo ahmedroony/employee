@@ -64,24 +64,30 @@ class EmployeeDashboard
 
     public function autoCloseShift()
     {
-        $now = Carbon::now('Africa/Cairo');
+        $now = Carbon::now(config('app.timezone'));
         $openLogs = DB::table('logs')
             ->join('shifts', 'logs.shift_id', '=', 'shifts.id')
-            ->whereNull('logs.logout_time')->where('logs.status', 'working')
-            ->select('logs.id as log_id', 'shifts.end_time')
+            ->whereNull('logs.logout_time')
+            ->where('logs.status', 'working')
+            ->select('logs.id as log_id', 'logs.login_time', 'shifts.start_time', 'shifts.end_time')
             ->get();
 
         foreach ($openLogs as $log) {
-            $shiftEnd = Carbon::parse($log->end_time, 'Africa/Cairo')->setDateFrom($now);
-            if ($now->diffInMinutes($shiftEnd, false) <= -1) {
+            $logDate = Carbon::parse($log->login_time)->setTimezone(config('app.timezone'))->startOfDay();
+            $shiftEnd = $logDate->copy()->setTimeFrom(Carbon::parse($log->end_time));
+
+            // Night shift crossing midnight (end_time < start_time): shift ends next day.
+            if ($log->end_time < $log->start_time) {
+                $shiftEnd = $shiftEnd->addDay();
+            }
+
+            if ($now->gt($shiftEnd)) {
                 DB::table('logs')->where('id', $log->log_id)->update([
                     'logout_time' => $shiftEnd,
                     'status' => 'auto_closed',
                 ]);
             }
         }
-
-        return response()->json(['message' => 'Auto-close completed.']);
     }
 
     public function continueOvertime()

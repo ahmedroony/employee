@@ -14,7 +14,7 @@
 
     <title>{{ $title ?? config('app.name') }}</title>
 
-    @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/employee-dashboard.js']) @livewireStyles
+    @vite(['resources/css/app.css', 'resources/js/app.js']) @livewireStyles
 </head>
 
 <body class="font-sans antialiased bg-base-100 text-base-content min-h-screen">

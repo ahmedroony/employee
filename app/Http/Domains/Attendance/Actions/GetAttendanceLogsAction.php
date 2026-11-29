@@ -12,6 +12,6 @@ class GetAttendanceLogsAction
                 $q->where('name', 'like', '%'.$search. '%')
                     ->orWhere('email', 'like', '%'.$search .'%');
             });
-        })->latest()->paginate(10);
+        })->latest('id')->paginate(10);
     }
 }

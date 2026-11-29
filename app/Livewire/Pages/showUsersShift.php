@@ -6,7 +6,7 @@ use Livewire\Attributes\Layout;
 use Livewire\Component;
 
 #[Layout('layouts.admin')]
-class showUsersShift extends Component
+class ShowUsersShift extends Component
 {
     public $shift;
     public $shiftId;

@@ -3,22 +3,19 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Domains\RegisterUser\RegisterUser;
 use App\Http\Requests\Api\LoginRequest;
 use App\Http\Requests\Api\RegisterRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Models\User;
 
 class AuthController extends Controller
 {
-    public function register(RegisterRequest $request)
+    public function register(RegisterRequest $request, RegisterUser $registration)
     {
-        $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => bcrypt($request->password),
-            'user_type_id' => 1, // default user type id
-        ]);
+        // The role is assigned by the domain service, never taken from input.
+        $user = $registration->storeuser($request->validated());
+
         $data['token'] = $user->createToken('auth_token')->plainTextToken;
         $data['name'] = $user->name;
         $data['email'] = $user->email;
