@@ -8,7 +8,7 @@ use Livewire\Attributes\Layout;
 use Livewire\Component;
 
 #[Layout('layouts.admin')]
-class Allshifts extends Component
+class AllShifts extends Component
 {
     public function deleteShift(DeleteShiftAction $action, $id)
     {
